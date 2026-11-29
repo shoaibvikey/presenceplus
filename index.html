@@ -50,7 +50,11 @@
     <style>
         body { background-color: #FAF7F2; color: #181411; }
         .glass-header { background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-        .hero-pattern { background-color: #FAF7F2; background-image: url("assets/website-toolkit-pattern.svg"); background-size: 500px 400px; background-position: center top; }
+        .hero-pattern { background-color: #FAF7F2; isolation: isolate; }
+        .hero-pattern::before, .hero-pattern::after { content: ""; position: absolute; top: 0; bottom: 0; width: max(16px, min(220px, calc((100vw - 80rem) / 2 + 16px))); background-image: url("assets/website-toolkit-pattern.svg"); background-size: 320px 256px; background-repeat: repeat-y; opacity: 1; pointer-events: none; z-index: 0; }
+        .hero-pattern::before { left: 0; background-position: left top; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 70%, transparent 100%); mask-image: linear-gradient(to right, #000 0%, #000 70%, transparent 100%); }
+        .hero-pattern::after { right: 0; background-position: right top; -webkit-mask-image: linear-gradient(to left, #000 0%, #000 70%, transparent 100%); mask-image: linear-gradient(to left, #000 0%, #000 70%, transparent 100%); }
+        .hero-pattern > div { position: relative; z-index: 1; }
         .demo-grid { background-image: linear-gradient(rgba(24,20,17,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(24,20,17,.04) 1px, transparent 1px); background-size: 22px 22px; }
         .demo-accent { color: var(--demo-accent, #E04826); }
         .demo-accent-bg { background-color: var(--demo-accent, #E04826); }
@@ -61,7 +65,7 @@
         .demo-preview[data-theme="wellness"] { --demo-accent: #6D5B8C; --demo-soft: #EEEAF4; }
         .section-chip { transition: all .18s ease; }
         .section-chip:hover { transform: translateY(-1px); }
-        @media (max-width: 640px) { .hero-pattern { background-size: 380px 304px; } }
+        @media (max-width: 1439px) { .hero-pattern::before, .hero-pattern::after { display: none; } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     </style>
 </head>
